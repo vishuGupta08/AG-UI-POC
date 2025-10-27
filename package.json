@@ -1,0 +1,36 @@
+{
+  "name": "finance-advisor-ai",
+  "version": "1.0.0",
+  "description": "AI-powered financial advisory application with React frontend and FastAPI backend",
+  "author": "Finance Advisor AI Team",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "finance",
+    "react",
+    "fastapi",
+    "copilotkit",
+    "yfinance",
+    "stock-market",
+    "financial-advisor"
+  ],
+  "scripts": {
+    "start": "./start_app.sh",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && python app.py",
+    "install:all": "cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "test": "cd frontend && npm test",
+    "lint": "cd frontend && npm run lint",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "setup": "echo 'Setting up Finance Advisor AI...' && npm run install:all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/finance-advisor-ai"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  }
+}

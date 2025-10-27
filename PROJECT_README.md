@@ -1,15 +1,33 @@
-# Finance Advisor AI
+# 🚀 Finance Advisor AI
 
-A full-stack AI-powered finance advisory application with a modern React frontend and FastAPI backend.
+**A production-ready, full-stack AI-powered financial advisory application**
 
-## Features
+> Modern React frontend + FastAPI backend + AI integration for intelligent financial insights
 
-- 🤖 **AI-Powered Advice**: Get intelligent financial recommendations
-- 📈 **Real-time Stock Data**: Live stock prices and market analysis via yfinance
-- 💬 **Interactive Chat**: Conversational interface for natural queries
-- 🎨 **Modern UI**: Beautiful, responsive design with gradient styling
-- 🔧 **CopilotKit Integration**: Enhanced AI capabilities and context awareness
-- 📊 **FastAPI Backend**: High-performance Python backend with agno framework
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.68.0-green)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.0-blue)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-4.5-blue)](https://www.typescriptlang.org/)
+[![CopilotKit](https://img.shields.io/badge/CopilotKit-Latest-purple)](https://copilotkit.ai/)
+
+## ✨ Features
+
+### 🤖 AI-Powered Intelligence
+- **Smart Financial Analysis**: Advanced AI using Agno framework
+- **Real-time Market Data**: Live stock prices via yfinance API
+- **Context-Aware Conversations**: CopilotKit integration for enhanced interactions
+
+### 🎨 Modern User Experience  
+- **Responsive Design**: Works seamlessly on desktop and mobile
+- **Real-time Chat Interface**: Instant responses with typing indicators
+- **Beautiful UI**: Gradient backgrounds with glassmorphism effects
+- **Accessibility**: ARIA labels and keyboard navigation support
+
+### 🔧 Production-Ready Architecture
+- **FastAPI Backend**: High-performance async Python API
+- **React Frontend**: Modern TypeScript-based SPA
+- **Error Handling**: Comprehensive error management and logging
+- **CORS Support**: Configured for secure cross-origin requests
+- **Documentation**: Auto-generated API docs with Swagger UI
 
 ## Quick Start
 

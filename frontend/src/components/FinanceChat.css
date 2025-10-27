@@ -1,3 +1,14 @@
+/**
+ * FinanceChat Component Styles
+ * 
+ * Modern chat interface with clean design, responsive layout,
+ * and smooth animations for an enhanced user experience.
+ */
+
+/* ==========================================================================
+   Main Chat Container
+   ========================================================================== */
+
 .finance-chat {
   max-width: 800px;
   margin: 0 auto;
@@ -15,7 +26,12 @@
   border-radius: 12px;
   background: white;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Ensures border radius is respected */
 }
+
+/* ==========================================================================
+   Messages Area
+   ========================================================================== */
 
 .messages {
   flex: 1;
@@ -24,71 +40,117 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  scroll-behavior: smooth;
 }
 
+/* Welcome Message Styles */
 .welcome-message {
   text-align: center;
   color: #666;
   padding: 40px 20px;
+  animation: fadeIn 0.5s ease-in;
 }
 
 .welcome-message h3 {
   color: #2c3e50;
   margin-bottom: 16px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.welcome-message p {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
 }
 
 .welcome-message ul {
   text-align: left;
   display: inline-block;
   margin-top: 16px;
+  list-style-type: none;
+  padding: 0;
 }
 
 .welcome-message li {
   margin: 8px 0;
   color: #555;
+  position: relative;
+  padding-left: 20px;
 }
+
+.welcome-message li::before {
+  content: "💡";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ==========================================================================
+   Message Bubbles
+   ========================================================================== */
 
 .message {
   display: flex;
   margin-bottom: 12px;
+  animation: slideIn 0.3s ease-out;
 }
 
+/* User messages align to the right */
 .message.user {
   justify-content: flex-end;
 }
 
+/* AI messages align to the left */
 .message.ai {
   justify-content: flex-start;
 }
 
+/* Message Content Styling */
 .message-content {
   max-width: 70%;
   padding: 12px 16px;
   border-radius: 18px;
   word-wrap: break-word;
   line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
 }
 
+.message-content:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* User message styling - Blue theme */
 .message.user .message-content {
-  background: #007bff;
+  background: linear-gradient(135deg, #007bff, #0056b3);
   color: white;
   border-bottom-right-radius: 4px;
 }
 
+/* AI message styling - Light theme */
 .message.ai .message-content {
   background: #f1f3f4;
   color: #333;
   border-bottom-left-radius: 4px;
+  border: 1px solid #e0e0e0;
 }
 
+/* Loading message styling */
 .message-content.loading {
   background: #f1f3f4;
+  border: 1px solid #e0e0e0;
 }
+
+/* ==========================================================================
+   Typing Indicator Animation
+   ========================================================================== */
 
 .typing-indicator {
   display: flex;
   gap: 4px;
   align-items: center;
+  padding: 4px 0;
 }
 
 .typing-indicator span {
@@ -107,22 +169,19 @@
   animation-delay: 0.4s;
 }
 
-@keyframes typing {
-  0%, 60%, 100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-10px);
-  }
-}
+/* ==========================================================================
+   Input Area
+   ========================================================================== */
 
 .input-container {
   display: flex;
   padding: 20px;
   border-top: 1px solid #e0e0e0;
   gap: 12px;
+  background: #fafafa;
 }
 
+/* Chat input textarea */
 .chat-input {
   flex: 1;
   border: 1px solid #ddd;
@@ -132,36 +191,53 @@
   resize: vertical;
   min-height: 40px;
   font-family: inherit;
+  transition: all 0.2s ease;
+  background: white;
 }
 
 .chat-input:focus {
   outline: none;
   border-color: #007bff;
   box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  transform: translateY(-1px);
 }
 
+/* Send button */
 .send-button {
-  background: #007bff;
+  background: linear-gradient(135deg, #007bff, #0056b3);
   color: white;
   border: none;
   border-radius: 8px;
   padding: 12px 24px;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
   align-self: flex-end;
+  min-width: 80px;
 }
 
 .send-button:hover:not(:disabled) {
-  background: #0056b3;
+  background: linear-gradient(135deg, #0056b3, #003d82);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.send-button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .send-button:disabled {
   background: #ccc;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-/* Scrollbar styling */
+/* ==========================================================================
+   Scrollbar Styling
+   ========================================================================== */
+
 .messages::-webkit-scrollbar {
   width: 6px;
 }
@@ -174,8 +250,93 @@
 .messages::-webkit-scrollbar-thumb {
   background: #c1c1c1;
   border-radius: 3px;
+  transition: background 0.2s ease;
 }
 
 .messages::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+/* Fade in animation for welcome message */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in animation for messages */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typing indicator animation */
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .finance-chat {
+    padding: 10px;
+    height: calc(100vh - 200px);
+  }
+  
+  .message-content {
+    max-width: 85%;
+  }
+  
+  .input-container {
+    padding: 15px;
+    gap: 8px;
+  }
+  
+  .send-button {
+    padding: 12px 16px;
+    min-width: 60px;
+  }
+  
+  .welcome-message {
+    padding: 20px 10px;
+  }
+  
+  .welcome-message h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .message-content {
+    max-width: 90%;
+    padding: 10px 12px;
+  }
 }
